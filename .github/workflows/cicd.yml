@@ -38,6 +38,6 @@ jobs:
             password: ${{ secrets.DOCKER_PASSWORD }}
 
             
-         - name: Docker Push
+         - name: Docker Push again
            run: |
              docker push ${{ secrets.DOCKER_USERNAME }}/edteam-fastapi-demo:${{ github.sha }}
