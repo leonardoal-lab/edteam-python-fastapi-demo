@@ -73,7 +73,7 @@ jobs:
             run: |
               RESPONSE=$(curl --write-out '%{http_code}' --silent --output /dev/null  $ENDPOINT)
               if [ $RESPONSE -ne 200 ]; then
-                echo "Service unresponsive"
+                echo "Service unresponsive still?"
                 exit 1
               fi
               echo "Success"
