@@ -64,9 +64,9 @@ jobs:
                 if [ ! -z "$API" ]; then
                     docker stop $API
                 fi
-                docker rm $API    
+                docker rm -f $API
                 sleep 2
-                docker run -d --name api -p 80:80 $DOCKER_IMAGE
+                docker run -d --name api -p 80:8080 $DOCKER_IMAGE
           
           - name: Check Service
             env:
