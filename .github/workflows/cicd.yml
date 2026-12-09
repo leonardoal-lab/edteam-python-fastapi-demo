@@ -63,8 +63,9 @@ jobs:
                 API=$(docker ps -q -f name=api)
                 if [ ! -z "$API" ]; then
                     docker stop $API
-                    docker rm $API
                 fi
+                docker rm $API    
+                sleep 2
                 docker run -d --name api -p 80:80 $DOCKER_IMAGE
           
           - name: Check Service
