@@ -6,7 +6,7 @@ from fastapi import FastAPI, HTTPException
 from .db import models
 from .api import api
 
-VERSION=0.1
+VERSION=1.0
 app = FastAPI()
 
 
