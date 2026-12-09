@@ -71,7 +71,7 @@ jobs:
             env:
                ENDPOINT: ${{ secrets.ENDPOINT }}
             run: |
-              RESPONSE=$(curl -o /dev/null -s -w "%{http_code}\n" $ENDPOINT)
+              RESPONSE=$(curl --write-out '%{http_code}' --silent --output /dev/null  $ENDPOINT)
               if [ $RESPONSE -ne 200 ]; then
                 echo "Service unresponsive"
                 exit 1
