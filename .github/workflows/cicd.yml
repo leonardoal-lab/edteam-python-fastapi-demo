@@ -59,13 +59,13 @@ jobs:
                 echo "Download new version"
                 docker pull $DOCKER_IMAGE
                 echo "Stop current version"
-                sleep 1
+                sleep 20
                 API=$(docker ps -q -f name=api)
                 if [ ! -z "$API" ]; then
                     docker stop $API
                 fi
                 docker rm -f $API
-                sleep 2
+                sleep 20
                 docker run -d --name api -p 80:8080 $DOCKER_IMAGE
           
           - name: Check Service
